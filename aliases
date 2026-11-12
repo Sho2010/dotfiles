@@ -24,6 +24,9 @@ alias rust="cargo"
 alias rs="cargo"
 alias rsc="rustc"
 
+alias cf="wrangler"
+alias w="wrangler"
+
 bindkey '^p' up-line-or-beginning-search
 
 function dcombe() {
@@ -65,6 +68,33 @@ alias gg='git grep -i'
 alias gcd='ghq-peco'
 alias hcd='history-cd-peco'
 alias gpo='git fetch ; git pull origin'
+
+# git switch が worktree 使用中の branch で失敗したら、その worktree dir に cd する
+unalias gsw 2>/dev/null # oh-my-zsh git plugin の alias gsw='git switch' を外す
+function gsw() {
+  if [ $# -eq 0 ]; then
+    local selected
+    selected=$(git branch --format='%(refname:short)' | fzf) || return
+    set -- "$selected"
+  fi
+
+  git switch "$@" && return
+  local exit_code=$?
+
+  local branch arg
+  for arg in "$@"; do
+    [[ "$arg" == -* ]] || branch="$arg"
+  done
+  [ -z "$branch" ] && return $exit_code
+
+  local worktree_dir
+  worktree_dir=$(git worktree list --porcelain 2>/dev/null \
+    | awk -v ref="refs/heads/$branch" '/^worktree /{dir=substr($0, 10)} $0 == "branch " ref {print dir; exit}')
+  [ -z "$worktree_dir" ] && return $exit_code
+
+  echo "fallback: '$branch' is checked out in worktree, cd to $worktree_dir"
+  cd "$worktree_dir"
+}
 
 function gpeco() {
   git checkout $(git branch | peco)
