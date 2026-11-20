@@ -27,6 +27,8 @@ alias rsc="rustc"
 alias cf="wrangler"
 alias w="wrangler"
 
+alias waroom="waroomctl"
+
 bindkey '^p' up-line-or-beginning-search
 
 function dcombe() {

@@ -8,9 +8,9 @@ Why: `python3 -c "..."` forces a real read-and-reason-about-arbitrary-code revie
 
 How to apply: before reaching for python3, ask whether grep/jq/sed/awk/Read can do it equally well — if yes, use those. Reach for python3 only when the task is genuinely awkward in shell (non-trivial data transformation, multi-step logic), not for "read a JSON field" or "filter some lines".
 
-## sed is GNU sed (even on darwin)
+## sed: always call gsed on darwin
 
-This environment uses GNU sed on macOS too, not BSD sed. Write GNU syntax: `sed -i 's/a/b/' file` (no `''` after `-i`), and GNU extensions like `\+`, `\?`, `\|`, `-E`, `-z` are fine. Don't add BSD/GNU compatibility workarounds.
+On macOS, always invoke `gsed` explicitly — never bare `sed`. The `sed='gsed'` alias only applies to the top-level interactive command; inside `xargs`, `find -exec`, `bash -c`, scripts etc. bare `sed` resolves to BSD sed and GNU syntax breaks. Write GNU syntax: `gsed -i 's/a/b/' file` (no `''` after `-i`), and GNU extensions like `\+`, `\?`, `\|`, `-E`, `-z` are fine. Don't add BSD/GNU compatibility workarounds. On Linux, `sed` is already GNU.
 
 ## Never touch untracked files
 
