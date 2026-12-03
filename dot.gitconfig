@@ -4,7 +4,7 @@
 [fetch]
 	showForcedUpdates = true
 [user]
-	name = sho naito
+	name = sho2010
 	email = sho20100@gmail.com
 [alias]
     co = !cowsay 'checkoutでbranch移動 老害おめ' && echo "`git switch --create branch`"
