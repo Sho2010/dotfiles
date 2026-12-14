@@ -11,3 +11,8 @@ font-family = Iosevka
 keybind = cmd+enter=unbind
 # ⌘+Ctrl+F の macOS 標準フルスクリーンも Ghostty 側で ignore
 keybind = super+ctrl+f=ignore
+# ⌘+D / ⌘+Shift+D (画面分割で新しい shell を開く) を無効化
+keybind = super+d=unbind
+keybind = super+shift+d=unbind
+# ⌘+T (新規タブ) を無効化 (タブは使わない)
+keybind = super+t=unbind
