@@ -12,6 +12,17 @@ How to apply: before reaching for python3, ask whether grep/jq/sed/awk/Read can 
 
 On macOS, always invoke `gsed` explicitly — never bare `sed`. The `sed='gsed'` alias only applies to the top-level interactive command; inside `xargs`, `find -exec`, `bash -c`, scripts etc. bare `sed` resolves to BSD sed and GNU syntax breaks. Write GNU syntax: `gsed -i 's/a/b/' file` (no `''` after `-i`), and GNU extensions like `\+`, `\?`, `\|`, `-E`, `-z` are fine. Don't add BSD/GNU compatibility workarounds. On Linux, `sed` is already GNU.
 
+## Code comments: minimal
+
+Default to no comment. Write one only when the code itself can't convey something a future reader needs: a non-obvious constraint, a workaround for an external bug, a surprising invariant. Keep it to one line where possible.
+
+Don't write:
+- History or change narrative ("previously X, now Y", "changed to fix ...", "added for ...", "per review") — that belongs in the commit message / PR, not the code.
+- WHY that only made sense during this session's discussion, or justification of a choice nobody would question.
+- Restatements of what the code does, section-divider comments, or comments addressed to the reviewer.
+
+When editing existing code, don't add comments explaining your edit. Before finishing, reread the comments you wrote and delete any that fail the above.
+
 ## Never touch untracked files
 
 Don't stage, delete, move, or rename untracked files (`git status` `??` entries) unless explicitly asked, even when trying to help or clean up. Many workflows deliberately leave scratch/debug files untracked in a repo as in-progress work, not disposable clutter. Looking at or listing untracked files is fine; changing them is not.
